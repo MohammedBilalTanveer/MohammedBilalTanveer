@@ -21,13 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Snake
-        uses: Platane/snk@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark
+      - name: Prepare output folder
+        run: mkdir -p dist
 
       # Generated here instead of linking the public github-readme-stats server,
       # which is paused and returns 503.
@@ -50,6 +45,15 @@ jobs:
             curl -fsSL -o dist/streak.svg \
               "https://raw.githubusercontent.com/${{ github.repository }}/output/streak.svg"
           fi
+
+      # Runs last: its container writes as root, so dist/ must already exist (owned by the runner).
+      - name: Snake
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake.svg
+            dist/github-snake-dark.svg?palette=github-dark
 
       - name: Publish to output branch
         uses: crazy-max/ghaction-github-pages@v4
