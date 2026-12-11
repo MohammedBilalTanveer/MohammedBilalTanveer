@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="170" viewBox="0 0 680 170" role="img" aria-label="Total contributions 706, current streak 15 days, longest streak 15 days">
+  <rect width="680" height="170" rx="10" fill="#1a1b27"/>
+  <line x1="226.7" y1="24" x2="226.7" y2="146" stroke="#2b2d3f" stroke-width="1"/>
+  <line x1="453.3" y1="24" x2="453.3" y2="146" stroke="#2b2d3f" stroke-width="1"/>
+
+  <g text-anchor="middle" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif">
+    <text x="113.33333333333333" y="74" fill="#38bdae" font-size="28" font-weight="700">706</text>
+    <text x="113.33333333333333" y="126" fill="#70a5fd" font-size="14" font-weight="600">Total Contributions</text>
+    <text x="113.33333333333333" y="148" fill="#9aa5ce" font-size="12">Jul 7, 2024 - Present</text>
+  </g>
+  <circle cx="340.0" cy="64" r="36" fill="none" stroke="#bf91f3" stroke-width="5"/>
+  <circle cx="340.0" cy="28" r="13" fill="#1a1b27"/>
+  <path d="M0,-11 C4,-6 7,-3 7,2 C7,7 4,10 0,10 C-4,10 -7,7 -7,2 C-7,-1 -5,-3 -4,-5 C-4,-2 -2,0 0,0 C1,-3 0,-7 0,-11 Z" transform="translate(340.0 28)" fill="#bf91f3"/>
+
+  <g text-anchor="middle" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif">
+    <text x="340.0" y="74" fill="#38bdae" font-size="28" font-weight="700">15</text>
+    <text x="340.0" y="126" fill="#70a5fd" font-size="14" font-weight="600">Current Streak</text>
+    <text x="340.0" y="148" fill="#9aa5ce" font-size="12">Nov 27 - Dec 11</text>
+  </g>
+
+  <g text-anchor="middle" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif">
+    <text x="566.6666666666666" y="74" fill="#38bdae" font-size="28" font-weight="700">15</text>
+    <text x="566.6666666666666" y="126" fill="#70a5fd" font-size="14" font-weight="600">Longest Streak</text>
+    <text x="566.6666666666666" y="148" fill="#9aa5ce" font-size="12">Nov 27 - Dec 11</text>
+  </g>
+</svg>
