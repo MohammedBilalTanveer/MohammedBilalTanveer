@@ -1,6 +1,10 @@
-# Draws the "snake eating my contributions" animation shown in README.md.
-# Runs on every push, once a day, and on demand; the SVGs are published to the `output` branch.
-name: Generate snake
+# Builds the dynamic cards in the "GitHub stats" section of README.md:
+#   - github-snake.svg / github-snake-dark.svg  (snake eating my contributions)
+#   - streak.svg                                 (contribution streak)
+#   - top-langs.svg                              (most used languages)
+# Runs on every push, once a day, and on demand; the SVGs are published to the `output` branch,
+# and the README links to them there, so they always show fresh numbers.
+name: Generate profile cards
 
 on:
   push:
@@ -17,14 +21,38 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: Platane/snk@v3
+      - name: Snake
+        uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/github-snake.svg
             dist/github-snake-dark.svg?palette=github-dark
 
-      - uses: crazy-max/ghaction-github-pages@v4
+      # Generated here instead of linking the public github-readme-stats server,
+      # which is paused and returns 503.
+      - name: Top languages
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: "username=${{ github.repository_owner }}&layout=compact&langs_count=8&theme=tokyonight&hide_border=true&border_radius=10&card_width=300"
+          path: dist/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # If the streak service is down, keep the last good card instead of breaking the README.
+      - name: Streak
+        run: |
+          mkdir -p dist
+          user="${{ github.repository_owner }}"
+          if ! curl -fsSL --retry 3 --max-time 30 -o dist/streak.svg \
+               "https://streak-stats.demolab.com?user=${user}&theme=tokyonight&hide_border=true&border_radius=10"; then
+            echo "::warning::Streak service unavailable, reusing the previous card"
+            curl -fsSL -o dist/streak.svg \
+              "https://raw.githubusercontent.com/${{ github.repository }}/output/streak.svg"
+          fi
+
+      - name: Publish to output branch
+        uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
           build_dir: dist
