@@ -140,13 +140,8 @@ Cinematic React storefront for a perfume brand.
 
 <div align="center">
 
-<img height="170" src="https://raw.githubusercontent.com/MohammedBilalTanveer/MohammedBilalTanveer/output/stats.svg" alt="GitHub stats" />&nbsp;<img height="170" src="https://raw.githubusercontent.com/MohammedBilalTanveer/MohammedBilalTanveer/output/top-langs.svg" alt="Top languages" />
-
-<br/><br/>
-
-<img height="170" src="https://raw.githubusercontent.com/MohammedBilalTanveer/MohammedBilalTanveer/output/streak.svg" alt="GitHub streak" />
-
-<br/><br/>
+<img height="170" src="https://raw.githubusercontent.com/MohammedBilalTanveer/MohammedBilalTanveer/output/stats.svg" alt="GitHub stats" />&nbsp;<img height="170" src="https://raw.githubusercontent.com/MohammedBilalTanveer/MohammedBilalTanveer/output/top-langs.svg" alt="Top languages" /><br/>
+<img width="680" src="https://raw.githubusercontent.com/MohammedBilalTanveer/MohammedBilalTanveer/output/streak.svg" alt="GitHub streak" />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MohammedBilalTanveer/MohammedBilalTanveer/output/github-snake-dark.svg" />

@@ -124,28 +124,34 @@ def render(total, first, current, longest, today):
     since = f"{fmt_day(first, today)} - Present" if first else ""
     font = "font-family=\"'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif\""
 
-    def column(x, value, label, sub, value_y=79, label_y=126, sub_y=150):
+    # Wide, short banner: sized to sit under the stats + top-languages row
+    # (both shown 170 px tall in the README, about 680 px wide together).
+    w, h = 680, 170
+    third = w / 3
+    xs = (third / 2, w / 2, w - third / 2)
+
+    def column(x, value, label, sub):
         return f"""
   <g text-anchor="middle" {font}>
-    <text x="{x}" y="{value_y}" fill="{VALUE}" font-size="28" font-weight="700">{value}</text>
-    <text x="{x}" y="{label_y}" fill="{ACCENT}" font-size="14" font-weight="600">{esc(label)}</text>
-    <text x="{x}" y="{sub_y}" fill="{MUTED}" font-size="12">{esc(sub)}</text>
+    <text x="{x}" y="74" fill="{VALUE}" font-size="28" font-weight="700">{value}</text>
+    <text x="{x}" y="126" fill="{ACCENT}" font-size="14" font-weight="600">{esc(label)}</text>
+    <text x="{x}" y="148" fill="{MUTED}" font-size="12">{esc(sub)}</text>
   </g>"""
 
     flame = (
         "M0,-11 C4,-6 7,-3 7,2 C7,7 4,10 0,10 C-4,10 -7,7 -7,2 "
         "C-7,-1 -5,-3 -4,-5 C-4,-2 -2,0 0,0 C1,-3 0,-7 0,-11 Z"
     )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-label="Total contributions {total}, current streak {current[0]} days, longest streak {longest[0]} days">
-  <rect width="495" height="195" rx="10" fill="{BG}"/>
-  <line x1="165" y1="28" x2="165" y2="170" stroke="{DIVIDER}" stroke-width="1"/>
-  <line x1="330" y1="28" x2="330" y2="170" stroke="{DIVIDER}" stroke-width="1"/>
-{column(82.5, f"{total:,}", "Total Contributions", since)}
-  <circle cx="247.5" cy="71" r="40" fill="none" stroke="{RING}" stroke-width="5"/>
-  <circle cx="247.5" cy="31" r="13" fill="{BG}"/>
-  <path d="{flame}" transform="translate(247.5 31)" fill="{RING}"/>
-{column(247.5, current[0], "Current Streak", fmt_range(current[1], current[2], today), value_y=81, label_y=140, sub_y=164)}
-{column(412.5, longest[0], "Longest Streak", fmt_range(longest[1], longest[2], today))}
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Total contributions {total}, current streak {current[0]} days, longest streak {longest[0]} days">
+  <rect width="{w}" height="{h}" rx="10" fill="{BG}"/>
+  <line x1="{third:.1f}" y1="24" x2="{third:.1f}" y2="{h - 24}" stroke="{DIVIDER}" stroke-width="1"/>
+  <line x1="{2 * third:.1f}" y1="24" x2="{2 * third:.1f}" y2="{h - 24}" stroke="{DIVIDER}" stroke-width="1"/>
+{column(xs[0], f"{total:,}", "Total Contributions", since)}
+  <circle cx="{xs[1]}" cy="64" r="36" fill="none" stroke="{RING}" stroke-width="5"/>
+  <circle cx="{xs[1]}" cy="28" r="13" fill="{BG}"/>
+  <path d="{flame}" transform="translate({xs[1]} 28)" fill="{RING}"/>
+{column(xs[1], current[0], "Current Streak", fmt_range(current[1], current[2], today))}
+{column(xs[2], longest[0], "Longest Streak", fmt_range(longest[1], longest[2], today))}
 </svg>
 """
 
