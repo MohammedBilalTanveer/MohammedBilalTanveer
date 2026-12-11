@@ -22,6 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
       - name: Prepare output folder
         run: mkdir -p dist
 
@@ -43,14 +46,16 @@ jobs:
           path: dist/top-langs.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      # If the streak service is down, keep the last good card instead of breaking the README.
+      # Built from GitHub's own contribution calendar (private contributions included
+      # when they are turned on in the profile), so it always matches the graph.
+      # If the API call fails, keep the last good card instead of breaking the README.
       - name: Streak
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
         run: |
-          mkdir -p dist
-          user="${{ github.repository_owner }}"
-          if ! curl -fsSL --retry 3 --max-time 30 -o dist/streak.svg \
-               "https://streak-stats.demolab.com?user=${user}&theme=tokyonight&hide_border=true&border_radius=10"; then
-            echo "::warning::Streak service unavailable, reusing the previous card"
+          if ! python3 .github/scripts/streak.py dist/streak.svg; then
+            echo "::warning::Could not build the streak card, reusing the previous one"
             curl -fsSL -o dist/streak.svg \
               "https://raw.githubusercontent.com/${{ github.repository }}/output/streak.svg"
           fi
