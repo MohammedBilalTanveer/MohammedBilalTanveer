@@ -1,5 +1,6 @@
 # Builds the dynamic cards in the "GitHub stats" section of README.md:
 #   - github-snake.svg / github-snake-dark.svg  (snake eating my contributions)
+#   - stats.svg                                  (stars, commits, PRs, issues, rank)
 #   - streak.svg                                 (contribution streak)
 #   - top-langs.svg                              (most used languages)
 # Runs on every push, once a day, and on demand; the SVGs are published to the `output` branch,
@@ -26,6 +27,14 @@ jobs:
 
       # Generated here instead of linking the public github-readme-stats server,
       # which is paused and returns 503.
+      - name: GitHub stats
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: "username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&theme=tokyonight&hide_border=true&border_radius=10"
+          path: dist/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Top languages
         uses: stats-organization/github-readme-stats-action@v2
         with:
